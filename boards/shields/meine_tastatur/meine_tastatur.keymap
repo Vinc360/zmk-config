@@ -1,3 +1,22 @@
+/*
+ * TASTENBELEGUNG - hier machst du fast alle Aenderungen.
+ *
+ * &kp X        normale Taste (kp = key press)
+ * &mo 1        Ebene 1 ist aktiv, solange gehalten
+ * &lt 1 SPACE  halten = Ebene 1, tippen = Leertaste
+ * &mt LSHFT A  halten = Shift, tippen = A
+ * &trans       durchsichtig: Taste der unteren Ebene gilt
+ * &none        Taste macht nichts
+ * &bt ...      Bluetooth, &bootloader = Flash-Modus
+ *
+ * Namen: Buchstaben A-Z, Zahlen N0-N9, ESC, TAB, RET (Enter), BSPC (Loeschen),
+ * DEL, SPACE, LCTRL, LSHFT, LALT, RALT (AltGr), LGUI (Win),
+ * UP DOWN LEFT RIGHT, F1-F12
+ * Alle Codes: https://zmk.dev/docs/keymaps/list-of-keycodes
+ *
+ * Jede Ebene braucht genau 28 Eintraege, in derselben Reihenfolge wie die Tasten:
+ * 4 Reihen zu 6 (von links nach rechts), dann 4 Daumentasten.
+ */
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/bt.h>
@@ -7,6 +26,7 @@
     keymap {
         compatible = "zmk,keymap";
 
+        /* Ebene 0: gilt normal */
         default_layer {
             display-name = "Basis";
             bindings = <
@@ -18,11 +38,12 @@
             >;
         };
 
+        /* Ebene 1: gilt, solange die &mo 1 Taste gehalten wird */
         extra_layer {
             display-name = "Extra";
             bindings = <
-                &bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &trans &bootloader
-                &trans &trans &trans &trans &trans &trans
+                &bt BT_CLR &kp F1 &kp F2 &kp F3 &kp F4 &kp F5
+                &trans &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &trans &bootloader
                 &trans &trans &trans &trans &trans &trans
                 &trans &trans &trans &trans &trans &trans
                 &trans &trans &trans &trans
