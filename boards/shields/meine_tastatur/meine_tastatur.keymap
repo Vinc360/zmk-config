@@ -61,9 +61,9 @@
             bindings = <
                 &trans    &trans &trans &trans &trans &trans
                 &trans    &trans &trans &trans &trans &trans
-                &kp LSHFT &trans &trans &trans &trans &trans
-                &kp LCTRL &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans
+                &trans    &trans &trans &trans &trans &trans
+                &trans    &trans &trans &trans &trans &trans
+                &trans    &trans &trans &trans
             >;
         };
 
