@@ -4,8 +4,11 @@
  * &kp X      normale Taste (ESC, TAB, RET, BSPC, SPACE, LCTRL, LSHFT, LALT, LGUI,
  *            N0-N9, A-Z, F1-F12, UP DOWN LEFT RIGHT)
  * &mo X      Ebene X gilt, solange gehalten
- * &tog X     Ebene X ein- bzw. ausschalten
- * &trans     keine Aenderung: die Taste der Ebene darunter gilt
+ * &to X      zur Ebene X wechseln (bleibt aktiv)
+ * &trans     keine Aenderung: die Taste aus "Normal" gilt
+ *
+ * Ebene waehlen: Extra + eine Taste der unteren Reihe
+ *   Shift = Normal, Y = Layer 1, X = Layer 2, C = Layer 3, V = Layer 4, B = Layer 5
  *
  * Jede Ebene hat 28 Eintraege: 4 Reihen zu 6, dann 4 Daumentasten.
  * Deutsches Layout: &kp Z schreibt Y.
@@ -15,34 +18,20 @@
 #include <dt-bindings/zmk/bt.h>
 
 /* Nummern der Ebenen (Reihenfolge wie unten) */
-#define BASIS  0
-#define TAUSCH 1
-#define NEU    2
-#define EXTRA  3
-#define EXTRA_T 4  /* Extra, waehrend Tausch aktiv ist */
-#define EXTRA_N 5  /* Extra, waehrend Neu aktiv ist */
+#define NORMAL  0
+#define LAYER1 1
+#define LAYER2   2
+#define LAYER3   3
+#define LAYER4  4
+#define LAYER5  5
+#define EXTRA  6   /* muss die letzte Ebene bleiben */
 
 / {
-    /* Extra + Shift wechselt reihum: Basis -> Tausch -> Neu -> Basis.
-     * Damit die Tastatur weiss, was als Naechstes kommt, schaltet sich hier
-     * je nach aktiver Ebene automatisch eine kleine Hilfsebene dazu. */
-    conditional_layers {
-        compatible = "zmk,conditional-layers";
-        von_tausch {
-            if-layers = <TAUSCH EXTRA>;
-            then-layer = <EXTRA_T>;
-        };
-        von_neu {
-            if-layers = <NEU EXTRA>;
-            then-layer = <EXTRA_N>;
-        };
-    };
-
     keymap {
         compatible = "zmk,keymap";
 
-        /* ---------- 0: normale Belegung ---------- */
-        basis_layer {
+        /* ---------- normale Belegung ---------- */
+        normal_layer {
             display-name = "Normal";
             bindings = <
                 &kp ESC   &kp N1 &kp N2 &kp N3 &kp N4 &kp N5
@@ -53,23 +42,20 @@
             >;
         };
 
-        /* ---------- 1: Sonderanordnung ----------
-         * Nur dort etwas eintragen, wo es ANDERS sein soll als in Basis.
-         * Zurzeit: Strg und Shift getauscht. */
-        tausch_layer {
+        /* ---------- Layer 1 (Extra + Y): selbst belegen ---------- */
+        layer_1 {
             display-name = "Layer 1";
             bindings = <
-                &trans    &trans &trans &trans &trans &trans
-                &trans    &trans &trans &trans &trans &trans
-                &trans    &trans &trans &trans &trans &trans
-                &trans    &trans &trans &trans &trans &trans
-                &trans    &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans
             >;
         };
 
-        /* ---------- 2: neue Ebene, zum selbst Belegen ----------
-         * &trans = wie in der Ebene darunter. Ersetze, was du aendern willst. */
-        neu_layer {
+        /* ---------- Layer 2 (Extra + X): selbst belegen ---------- */
+        layer_2 {
             display-name = "Layer 2";
             bindings = <
                 &trans &trans &trans &trans &trans &trans
@@ -80,41 +66,50 @@
             >;
         };
 
-        /* ---------- 3: gilt, solange die Extra-Taste gehalten wird ----------
-         * Reihe 1: Kopplung loeschen, F1-F5
-         * Reihe 2: Geraet 1-3, Bootloader
-         * Reihe 3: Geraet 4-6
-         * Reihe 4: naechste Anordnung (auf der Shift-Taste) */
+        /* ---------- Layer 3 (Extra + C): selbst belegen ---------- */
+        layer_3 {
+            display-name = "Layer 3";
+            bindings = <
+                &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans
+            >;
+        };
+
+        /* ---------- Layer 4 (Extra + V): selbst belegen ---------- */
+        layer_4 {
+            display-name = "Layer 4";
+            bindings = <
+                &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans
+            >;
+        };
+
+        /* ---------- Layer 5 (Extra + B): selbst belegen ---------- */
+        layer_5 {
+            display-name = "Layer 5";
+            bindings = <
+                &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans
+            >;
+        };
+
+        /* ---------- gilt, solange die Extra-Taste gehalten wird ---------- */
         extra_layer {
             display-name = "Extra";
             bindings = <
-                &bt BT_CLR  &kp F1       &kp F2       &kp F3       &kp F4 &kp F5
-                &bootloader &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &trans &trans
-                &trans      &bt BT_SEL 3 &bt BT_SEL 4 &bt BT_SEL 5 &trans &trans
-                &to TAUSCH  &trans       &trans       &trans       &trans &trans
-                &trans &trans &trans &trans
-            >;
-        };
-
-        /* ---------- 4 und 5: Hilfsebenen fuer das Weiterschalten ---------- */
-        extra_von_tausch {
-            display-name = "Extra";
-            bindings = <
-                &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans
-                &to NEU &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans
-            >;
-        };
-
-        extra_von_neu {
-            display-name = "Extra";
-            bindings = <
-                &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans
-                &to BASIS &trans &trans &trans &trans &trans
+                &bt BT_CLR &kp F1       &kp F2       &kp F3       &kp F4    &kp F5
+                &trans     &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &trans    &bootloader
+                &trans     &bt BT_SEL 3 &bt BT_SEL 4 &bt BT_SEL 5 &trans    &trans
+                &to NORMAL  &to LAYER1   &to LAYER2     &to LAYER3     &to LAYER4 &to LAYER5
                 &trans &trans &trans &trans
             >;
         };
