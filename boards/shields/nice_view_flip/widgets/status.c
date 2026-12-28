@@ -93,7 +93,9 @@ static void draw_top(lv_obj_t *widget, lv_color_t cbuf[], const struct status_st
     /* Tippgeschwindigkeit (Woerter pro Minute) */
     char wpm_text[10] = {};
     snprintf(wpm_text, sizeof(wpm_text), "W: %d", state->wpm[9]);
-    lv_canvas_draw_text(canvas, 0, 46, CANVAS_SIZE, &big, wpm_text);
+    lv_draw_label_dsc_t wpm_dsc;
+    init_label_dsc(&wpm_dsc, LVGL_FOREGROUND, &lv_font_montserrat_14, LV_TEXT_ALIGN_CENTER);
+    lv_canvas_draw_text(canvas, 0, 48, CANVAS_SIZE, &wpm_dsc, wpm_text);
 
     rotate_canvas(canvas, cbuf);
 }
