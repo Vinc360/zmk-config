@@ -1,0 +1,2 @@
+config SHIELD_MEINE_TASTATUR
+    def_bool $(shields_list_contains,meine_tastatur)

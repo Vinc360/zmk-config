@@ -1,0 +1,6 @@
+if SHIELD_MEINE_TASTATUR
+
+config ZMK_KEYBOARD_NAME
+    default "Meine Tastatur"
+
+endif
