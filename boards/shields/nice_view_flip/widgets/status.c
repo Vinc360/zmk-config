@@ -85,8 +85,7 @@ static void draw_top(lv_obj_t *widget, lv_color_t cbuf[], const struct status_st
     snprintf(text, sizeof(text), "%d%%", state->battery);
     lv_canvas_draw_text(canvas, 31, 2, 37, &percent, text);
 
-    /* Trennlinie unter der Leiste und Schriftzug */
-    lv_canvas_draw_rect(canvas, 0, 20, CANVAS_SIZE, 1, &white);
+    /* Schriftzug */
     lv_canvas_draw_text(canvas, 0, 36, CANVAS_SIZE, &big, "V360");
 
     rotate_canvas(canvas, cbuf);
@@ -98,8 +97,6 @@ static void draw_middle(lv_obj_t *widget, lv_color_t cbuf[], const struct status
 
     lv_draw_rect_dsc_t black;
     init_rect_dsc(&black, LVGL_BACKGROUND);
-    lv_draw_rect_dsc_t white;
-    init_rect_dsc(&white, LVGL_FOREGROUND);
     lv_draw_arc_dsc_t ring;
     init_arc_dsc(&ring, LVGL_FOREGROUND, 2);
     lv_draw_arc_dsc_t filled;
@@ -111,9 +108,6 @@ static void draw_middle(lv_obj_t *widget, lv_color_t cbuf[], const struct status
 
     lv_canvas_draw_rect(canvas, 0, 0, CANVAS_SIZE, CANVAS_SIZE, &black);
 
-    /* Trennlinie und Ueberschrift */
-    lv_canvas_draw_rect(canvas, 8, 4, 52, 1, &white);
-    lv_canvas_draw_text(canvas, 0, 12, CANVAS_SIZE, &normal, "GERAET");
 
     for (int i = 0; i < 3; i++) {
         int x = 12 + i * 22; /* Abstand der Kreise */
