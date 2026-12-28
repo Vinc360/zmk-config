@@ -21,6 +21,10 @@ LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 #include <zmk/events/layer_state_changed.h>
 #include <zmk/events/wpm_state_changed.h>
 #include <zmk/wpm.h>
+#include <zmk/events/hid_indicators_changed.h>
+#include <zmk/hid_indicators.h>
+
+static bool caps_on; /* ist Caps Lock aktiv? */
 #include <zmk/usb.h>
 #include <zmk/ble.h>
 #include <zmk/endpoints.h>
@@ -100,7 +104,7 @@ static void draw_top(lv_obj_t *widget, lv_color_t cbuf[], const struct status_st
     rotate_canvas(canvas, cbuf);
 }
 
-/* ---------- Mitte: Bluetooth-Plaetze 1 2 3 und darunter 4 5 6 ---------- */
+/* ---------- Mitte: Bluetooth-Plaetze 1 2 3 in einer Reihe ---------- */
 static void draw_middle(lv_obj_t *widget, lv_color_t cbuf[], const struct status_state *state) {
     lv_obj_t *canvas = lv_obj_get_child(widget, 1);
 
@@ -118,9 +122,9 @@ static void draw_middle(lv_obj_t *widget, lv_color_t cbuf[], const struct status
     lv_canvas_draw_rect(canvas, 0, 0, CANVAS_SIZE, CANVAS_SIZE, &black);
 
 
-    for (int i = 0; i < 6; i++) {
-        int x = 12 + (i % 3) * 22; /* Spalte */
-        int y = i < 3 ? 16 : 42;   /* obere oder untere Reihe */
+    for (int i = 0; i < 3; i++) {
+        int x = 12 + i * 22; /* Spalte */
+        int y = 30;          /* Hoehe der Kreise */
         bool selected = i == state->active_profile_index;
 
         if (selected) {
@@ -136,6 +140,15 @@ static void draw_middle(lv_obj_t *widget, lv_color_t cbuf[], const struct status
         char label[2];
         snprintf(label, sizeof(label), "%d", i + 1);
         lv_canvas_draw_text(canvas, x - 8, y - 8, 16, selected ? &inverted : &normal, label);
+    }
+
+    /* Caps-Lock-Anzeige: heller Kasten, nur wenn aktiv */
+    if (caps_on) {
+        lv_draw_rect_dsc_t box;
+        init_rect_dsc(&box, LVGL_FOREGROUND);
+        box.radius = 4;
+        lv_canvas_draw_rect(canvas, 10, 48, 48, 18, &box);
+        lv_canvas_draw_text(canvas, 0, 49, CANVAS_SIZE, &inverted, "CAPS");
     }
 
     rotate_canvas(canvas, cbuf);
@@ -291,6 +304,29 @@ ZMK_DISPLAY_WIDGET_LISTENER(widget_wpm_status, struct wpm_status_state, wpm_stat
                             wpm_status_get_state)
 ZMK_SUBSCRIPTION(widget_wpm_status, zmk_wpm_state_changed);
 
+/* Caps Lock hat sich geaendert: mittleres Feld neu zeichnen */
+struct caps_status_state {
+    bool caps;
+};
+
+static void caps_status_update_cb(struct caps_status_state state) {
+    caps_on = state.caps;
+    struct zmk_widget_status *widget;
+    SYS_SLIST_FOR_EACH_CONTAINER(&widgets, widget, node) {
+        draw_middle(widget->obj, widget->cbuf2, &widget->state);
+    }
+}
+
+static struct caps_status_state caps_status_get_state(const zmk_event_t *eh) {
+    /* Bit 1 = Caps Lock */
+    return (struct caps_status_state){
+        .caps = (zmk_hid_indicators_get_current_profile() & 0x02) != 0};
+}
+
+ZMK_DISPLAY_WIDGET_LISTENER(widget_caps_status, struct caps_status_state, caps_status_update_cb,
+                            caps_status_get_state)
+ZMK_SUBSCRIPTION(widget_caps_status, zmk_hid_indicators_changed);
+
 /* Display: drei Felder (top, middle, bottom). Die Zahlen unten sind ihre Positionen. */
 int zmk_widget_status_init(struct zmk_widget_status *widget, lv_obj_t *parent) {
     widget->obj = lv_obj_create(parent);
@@ -310,6 +346,7 @@ int zmk_widget_status_init(struct zmk_widget_status *widget, lv_obj_t *parent) {
     widget_output_status_init();
     widget_layer_status_init();
     widget_wpm_status_init();
+    widget_caps_status_init();
 
     return 0;
 }

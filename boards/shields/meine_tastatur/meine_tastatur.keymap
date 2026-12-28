@@ -8,7 +8,8 @@
  * &trans     keine Aenderung: die Taste aus "Normal" gilt
  *
  * Ebene waehlen: Extra + eine Taste der unteren Reihe
- *   Shift = Normal, Y = Layer 1, X = Layer 2, C = Layer 3, V = Layer 4, B = Media
+ *   Y = Normal, X = Layer 1, C = Layer 2, V = Layer 3, B = Media
+ *   Extra + Shift = Caps Lock
  *
  * Jede Ebene hat 28 Eintraege: 4 Reihen zu 6, dann 4 Daumentasten.
  * Deutsches Layout: &kp Z schreibt Y.
@@ -18,13 +19,12 @@
 #include <dt-bindings/zmk/bt.h>
 
 /* Nummern der Ebenen (Reihenfolge wie unten) */
-#define NORMAL  0
+#define NORMAL 0
 #define LAYER1 1
-#define LAYER2   2
-#define LAYER3   3
-#define LAYER4  4
-#define LAYER5  5
-#define EXTRA  6   /* muss die letzte Ebene bleiben */
+#define LAYER2 2
+#define LAYER3 3
+#define MEDIA  4
+#define EXTRA  5   /* muss die letzte Ebene bleiben */
 
 / {
     keymap {
@@ -42,7 +42,7 @@
             >;
         };
 
-        /* ---------- Layer 1 (Extra + Y): selbst belegen ---------- */
+        /* ---------- Layer 1 (Extra + X): selbst belegen ---------- */
         layer_1 {
             display-name = "Layer 1";
             bindings = <
@@ -54,7 +54,7 @@
             >;
         };
 
-        /* ---------- Layer 2 (Extra + X): selbst belegen ---------- */
+        /* ---------- Layer 2 (Extra + C): selbst belegen ---------- */
         layer_2 {
             display-name = "Layer 2";
             bindings = <
@@ -66,21 +66,9 @@
             >;
         };
 
-        /* ---------- Layer 3 (Extra + C): selbst belegen ---------- */
+        /* ---------- Layer 3 (Extra + V): selbst belegen ---------- */
         layer_3 {
             display-name = "Layer 3";
-            bindings = <
-                &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans
-            >;
-        };
-
-        /* ---------- Layer 4 (Extra + V): selbst belegen ---------- */
-        layer_4 {
-            display-name = "Layer 4";
             bindings = <
                 &trans &trans &trans &trans &trans &trans
                 &trans &trans &trans &trans &trans &trans
@@ -107,9 +95,9 @@
             display-name = "Extra";
             bindings = <
                 &bt BT_CLR &kp F1       &kp F2       &kp F3       &kp F4    &kp F5
-                &bootloader     &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &trans    &trans
-                &trans     &bt BT_SEL 3 &bt BT_SEL 4 &bt BT_SEL 5 &trans    &trans
-                &to NORMAL  &to LAYER1   &to LAYER2     &to LAYER3     &to LAYER4 &to LAYER5
+                &bootloader &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &trans   &trans
+                &trans &trans &trans &trans &trans &trans
+                &kp CAPS    &to NORMAL   &to LAYER1     &to LAYER2     &to LAYER3 &to MEDIA
                 &trans &trans &trans &trans
             >;
         };
