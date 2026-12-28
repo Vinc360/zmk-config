@@ -19,6 +19,8 @@ LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 #include <zmk/events/ble_active_profile_changed.h>
 #include <zmk/events/endpoint_changed.h>
 #include <zmk/events/layer_state_changed.h>
+#include <zmk/events/wpm_state_changed.h>
+#include <zmk/wpm.h>
 #include <zmk/usb.h>
 #include <zmk/ble.h>
 #include <zmk/endpoints.h>
@@ -86,12 +88,17 @@ static void draw_top(lv_obj_t *widget, lv_color_t cbuf[], const struct status_st
     lv_canvas_draw_text(canvas, 31, 2, 37, &percent, text);
 
     /* Schriftzug */
-    lv_canvas_draw_text(canvas, 0, 36, CANVAS_SIZE, &big, "V360");
+    lv_canvas_draw_text(canvas, 0, 25, CANVAS_SIZE, &big, "V360");
+
+    /* Tippgeschwindigkeit (Woerter pro Minute) */
+    char wpm_text[10] = {};
+    snprintf(wpm_text, sizeof(wpm_text), "W: %d", state->wpm[9]);
+    lv_canvas_draw_text(canvas, 0, 46, CANVAS_SIZE, &big, wpm_text);
 
     rotate_canvas(canvas, cbuf);
 }
 
-/* ---------- Mitte: Bluetooth-Plaetze 1 2 3 in einer Reihe ---------- */
+/* ---------- Mitte: Bluetooth-Plaetze 1 2 3 und darunter 4 5 6 ---------- */
 static void draw_middle(lv_obj_t *widget, lv_color_t cbuf[], const struct status_state *state) {
     lv_obj_t *canvas = lv_obj_get_child(widget, 1);
 
@@ -109,9 +116,9 @@ static void draw_middle(lv_obj_t *widget, lv_color_t cbuf[], const struct status
     lv_canvas_draw_rect(canvas, 0, 0, CANVAS_SIZE, CANVAS_SIZE, &black);
 
 
-    for (int i = 0; i < 3; i++) {
-        int x = 12 + i * 22; /* Abstand der Kreise */
-        int y = 44;          /* Hoehe der Kreise */
+    for (int i = 0; i < 6; i++) {
+        int x = 12 + (i % 3) * 22; /* Spalte */
+        int y = i < 3 ? 16 : 42;   /* obere oder untere Reihe */
         bool selected = i == state->active_profile_index;
 
         if (selected) {
@@ -261,6 +268,27 @@ ZMK_DISPLAY_WIDGET_LISTENER(widget_layer_status, struct layer_status_state, laye
 
 ZMK_SUBSCRIPTION(widget_layer_status, zmk_layer_state_changed);
 
+/* Neue Tippgeschwindigkeit: speichern und oberes Feld neu zeichnen */
+struct wpm_status_state {
+    uint8_t wpm;
+};
+
+static void wpm_status_update_cb(struct wpm_status_state state) {
+    struct zmk_widget_status *widget;
+    SYS_SLIST_FOR_EACH_CONTAINER(&widgets, widget, node) {
+        widget->state.wpm[9] = state.wpm;
+        draw_top(widget->obj, widget->cbuf, &widget->state);
+    }
+}
+
+static struct wpm_status_state wpm_status_get_state(const zmk_event_t *eh) {
+    return (struct wpm_status_state){.wpm = zmk_wpm_get_state()};
+}
+
+ZMK_DISPLAY_WIDGET_LISTENER(widget_wpm_status, struct wpm_status_state, wpm_status_update_cb,
+                            wpm_status_get_state)
+ZMK_SUBSCRIPTION(widget_wpm_status, zmk_wpm_state_changed);
+
 /* Display: drei Felder (top, middle, bottom). Die Zahlen unten sind ihre Positionen. */
 int zmk_widget_status_init(struct zmk_widget_status *widget, lv_obj_t *parent) {
     widget->obj = lv_obj_create(parent);
@@ -279,6 +307,7 @@ int zmk_widget_status_init(struct zmk_widget_status *widget, lv_obj_t *parent) {
     widget_battery_status_init();
     widget_output_status_init();
     widget_layer_status_init();
+    widget_wpm_status_init();
 
     return 0;
 }
