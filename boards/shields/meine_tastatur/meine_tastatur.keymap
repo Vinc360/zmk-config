@@ -1,32 +1,17 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
-#include <dt-bindings/zmk/bt.h>
 
-/* Fuer deutsches Tastaturlayout (QWERTZ): &kp Z erzeugt Y und umgekehrt */
 / {
     keymap {
         compatible = "zmk,keymap";
 
-        default_layer {
-            display-name = "Basis";
+        test_layer {
             bindings = <
-                &kp ESC   &kp N1 &kp N2 &kp N3 &kp N4 &kp N5
-                &kp TAB   &kp Q  &kp W  &kp E  &kp R  &kp T
-                &kp CAPS  &kp A  &kp S  &kp D  &kp F  &kp G
-                &kp LSHFT &kp Z  &kp X  &kp C  &kp V  &kp B
-                &mo 1 &kp LCTRL &kp SPACE &kp RET
-            >;
-        };
-
-        extra_layer {
-            display-name = "Extra";
-            bindings = <
-                &bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &trans &bootloader
-                &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &kp BSPC
+                &kp A &kp B &kp C &kp D &kp E &kp F
+                &kp G &kp H &kp I &kp J &kp K &kp L
+                &kp M &kp N &kp O &kp P &kp Q &kp R
+                &kp S &kp T &kp U &kp V &kp W &kp X
+                &kp N1 &kp N2 &kp N3 &kp N4
             >;
         };
     };
-};
