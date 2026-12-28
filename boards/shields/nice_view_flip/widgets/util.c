@@ -20,6 +20,7 @@ void rotate_canvas(lv_obj_t *canvas, lv_color_t cbuf[]) {
     img.header.h = CANVAS_SIZE;
 
     lv_canvas_fill_bg(canvas, LVGL_BACKGROUND, LV_OPA_COVER);
+    /* 2700 = Drehung 270 Grad (Original: 900). Zusammen mit status.c: Bild um 180 Grad gedreht. */
     lv_canvas_transform(canvas, &img, 2700, LV_IMG_ZOOM_NONE, 0, -1, CANVAS_SIZE / 2,
                         CANVAS_SIZE / 2, true);
 }

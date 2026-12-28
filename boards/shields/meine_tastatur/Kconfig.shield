@@ -1,2 +1,3 @@
+# Meldet deine Tastatur bei ZMK an. Normalerweise nicht aendern.
 config SHIELD_MEINE_TASTATUR
     def_bool $(shields_list_contains,meine_tastatur)

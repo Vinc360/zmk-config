@@ -1,6 +1,7 @@
+# Bluetooth-Name der Tastatur (hoechstens 16 Zeichen).
 if SHIELD_MEINE_TASTATUR
 
 config ZMK_KEYBOARD_NAME
-    default "Meine Tastatur"
+    default "V360 Keyboard"
 
 endif
