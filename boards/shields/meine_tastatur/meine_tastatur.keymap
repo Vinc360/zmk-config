@@ -8,7 +8,7 @@
  * &trans     keine Aenderung: die Taste aus "Normal" gilt
  *
  * Ebene waehlen: Extra + eine Taste der unteren Reihe
- *   Shift = Normal, Y = Layer 1, X = Layer 2, C = Layer 3, V = Layer 4, B = Layer 5
+ *   Shift = Normal, Y = Layer 1, X = Layer 2, C = Layer 3, V = Layer 4, B = Media
  *
  * Jede Ebene hat 28 Eintraege: 4 Reihen zu 6, dann 4 Daumentasten.
  * Deutsches Layout: &kp Z schreibt Y.
@@ -90,15 +90,15 @@
             >;
         };
 
-        /* ---------- Layer 5 (Extra + B): selbst belegen ---------- */
-        layer_5 {
-            display-name = "Layer 5";
+        /* ---------- Media (Extra + B) ---------- */
+        media_layer {
+            display-name = "Media";
             bindings = <
                 &trans &trans &trans &trans &trans &trans
                 &trans &trans &trans &trans &trans &trans
                 &trans &trans &trans &trans &trans &trans
                 &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans
+                &kp C_VOL_DN &kp C_VOL_UP &trans &kp C_PP
             >;
         };
 
