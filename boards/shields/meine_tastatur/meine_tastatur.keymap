@@ -43,7 +43,7 @@
 
         /* ---------- 0: normale Belegung ---------- */
         basis_layer {
-            display-name = "Basis";
+            display-name = "Normal";
             bindings = <
                 &kp ESC   &kp N1 &kp N2 &kp N3 &kp N4 &kp N5
                 &kp TAB   &kp Q  &kp W  &kp E  &kp R  &kp T
@@ -57,7 +57,7 @@
          * Nur dort etwas eintragen, wo es ANDERS sein soll als in Basis.
          * Zurzeit: Strg und Shift getauscht. */
         tausch_layer {
-            display-name = "Tausch";
+            display-name = "Layer 1";
             bindings = <
                 &trans    &trans &trans &trans &trans &trans
                 &trans    &trans &trans &trans &trans &trans
@@ -70,7 +70,7 @@
         /* ---------- 2: neue Ebene, zum selbst Belegen ----------
          * &trans = wie in der Ebene darunter. Ersetze, was du aendern willst. */
         neu_layer {
-            display-name = "Neu";
+            display-name = "Layer 2";
             bindings = <
                 &trans &trans &trans &trans &trans &trans
                 &trans &trans &trans &trans &trans &trans
