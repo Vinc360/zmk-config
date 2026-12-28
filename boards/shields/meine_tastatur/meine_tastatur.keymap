@@ -1,51 +1,66 @@
 /*
- * TASTENBELEGUNG - hier machst du fast alle Aenderungen.
+ * TASTENBELEGUNG
  *
- * &kp X        normale Taste (kp = key press)
- * &mo 1        Ebene 1 ist aktiv, solange gehalten
- * &lt 1 SPACE  halten = Ebene 1, tippen = Leertaste
- * &mt LSHFT A  halten = Shift, tippen = A
- * &trans       durchsichtig: Taste der unteren Ebene gilt
- * &none        Taste macht nichts
- * &bt ...      Bluetooth, &bootloader = Flash-Modus
+ * &kp X      normale Taste (ESC, TAB, RET, BSPC, SPACE, LCTRL, LSHFT, LALT, LGUI,
+ *            N0-N9, A-Z, F1-F12, UP DOWN LEFT RIGHT)
+ * &mo X      Ebene X gilt, solange gehalten
+ * &tog X     Ebene X ein- bzw. ausschalten
+ * &trans     keine Aenderung: die Taste der Ebene darunter gilt
  *
- * Namen: Buchstaben A-Z, Zahlen N0-N9, ESC, TAB, RET (Enter), BSPC (Loeschen),
- * DEL, SPACE, LCTRL, LSHFT, LALT, RALT (AltGr), LGUI (Win),
- * UP DOWN LEFT RIGHT, F1-F12
- * Alle Codes: https://zmk.dev/docs/keymaps/list-of-keycodes
- *
- * Jede Ebene braucht genau 28 Eintraege, in derselben Reihenfolge wie die Tasten:
- * 4 Reihen zu 6 (von links nach rechts), dann 4 Daumentasten.
+ * Jede Ebene hat 28 Eintraege: 4 Reihen zu 6, dann 4 Daumentasten.
+ * Deutsches Layout: &kp Z schreibt Y.
  */
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/bt.h>
 
-/* Fuer deutsches Tastaturlayout (QWERTZ): &kp Z erzeugt Y und umgekehrt */
+/* Nummern der Ebenen (Reihenfolge wie unten) */
+#define BASIS  0
+#define TAUSCH 1
+#define EXTRA  2   /* muss die LETZTE Ebene bleiben, sonst kommt man nicht zurueck */
+
 / {
     keymap {
         compatible = "zmk,keymap";
 
-        /* Ebene 0: gilt normal */
-        default_layer {
+        /* ---------- 0: normale Belegung ---------- */
+        basis_layer {
             display-name = "Basis";
             bindings = <
                 &kp ESC   &kp N1 &kp N2 &kp N3 &kp N4 &kp N5
                 &kp TAB   &kp Q  &kp W  &kp E  &kp R  &kp T
                 &kp LCTRL &kp A  &kp S  &kp D  &kp F  &kp G
                 &kp LSHFT &kp Z  &kp X  &kp C  &kp V  &kp B
-                &kp LGUI &kp LALT &mo 1 &kp SPACE
+                &kp LGUI &kp LALT &mo EXTRA &kp SPACE
             >;
         };
 
-        /* Ebene 1: gilt, solange die &mo 1 Taste gehalten wird */
+        /* ---------- 1: Sonderanordnung, Extra + Shift schaltet um ----------
+         * Nur dort etwas eintragen, wo es ANDERS sein soll als in Basis.
+         * Zurzeit: Strg und Shift getauscht. */
+        tausch_layer {
+            display-name = "Tausch";
+            bindings = <
+                &trans    &trans &trans &trans &trans &trans
+                &trans    &trans &trans &trans &trans &trans
+                &kp LSHFT &trans &trans &trans &trans &trans
+                &kp LCTRL &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans
+            >;
+        };
+
+        /* ---------- 2: gilt, solange die Extra-Taste gehalten wird ----------
+         * Reihe 1: Kopplung loeschen, F1-F5
+         * Reihe 2: Geraet 1-3, Bootloader
+         * Reihe 3: Geraet 4-6
+         * Reihe 4: Tausch ein/aus (auf der Shift-Taste) */
         extra_layer {
             display-name = "Extra";
             bindings = <
-                &bt BT_CLR &kp F1 &kp F2 &kp F3 &kp F4 &kp F5
-                &trans &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &trans &bootloader
-                &trans &bt BT_SEL 3 &bt BT_SEL 4 &bt BT_SEL 5 &trans &trans
-                &trans &trans &trans &trans &trans &trans
+                &bt BT_CLR  &kp F1       &kp F2       &kp F3       &kp F4 &kp F5
+                &trans      &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &trans &bootloader
+                &trans      &bt BT_SEL 3 &bt BT_SEL 4 &bt BT_SEL 5 &trans &trans
+                &tog TAUSCH &trans       &trans       &trans       &trans &trans
                 &trans &trans &trans &trans
             >;
         };
