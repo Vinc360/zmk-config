@@ -51,7 +51,7 @@ static void draw_top(lv_obj_t *widget, lv_color_t cbuf[], const struct status_st
                         state->connected ? LV_SYMBOL_WIFI : LV_SYMBOL_CLOSE);
 
     lv_draw_label_dsc_t name_dsc;
-    init_label_dsc(&name_dsc, LVGL_FOREGROUND, &lv_font_montserrat_18, LV_TEXT_ALIGN_CENTER);
+    init_label_dsc(&name_dsc, LVGL_FOREGROUND, &lv_font_montserrat_16, LV_TEXT_ALIGN_CENTER);
     lv_canvas_draw_text(canvas, 0, 34, CANVAS_SIZE, &name_dsc, "V360");
 
     // Rotate canvas
