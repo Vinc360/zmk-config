@@ -1,0 +1,13 @@
+#include "meine_tastatur.dtsi"
+
+&kscan0 {
+        col-gpios
+            = <&pro_micro 0 GPIO_ACTIVE_HIGH>  /* 008 */
+            , <&pro_micro 4 GPIO_ACTIVE_HIGH>  /* 022 */
+            , <&pro_micro 5 GPIO_ACTIVE_HIGH>  /* 024 */
+            , <&pro_micro 6 GPIO_ACTIVE_HIGH>  /* 100 */
+            , <&pro_micro 7 GPIO_ACTIVE_HIGH>  /* 011 */
+            , <&pro_micro 8 GPIO_ACTIVE_HIGH>  /* 104 */
+            , <&pro_micro 9 GPIO_ACTIVE_HIGH>  /* 106 */
+            ;
+};

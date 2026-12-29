@@ -1,7 +1,17 @@
-# Bluetooth-Name der Tastatur (hoechstens 16 Zeichen).
-if SHIELD_MEINE_TASTATUR
+# Bluetooth-Name (hoechstens 16 Zeichen). Links ist die Haupthaelfte.
+if SHIELD_MEINE_TASTATUR_LEFT
 
 config ZMK_KEYBOARD_NAME
     default "V360 Keyboard"
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default y
+
+endif
+
+if SHIELD_MEINE_TASTATUR_LEFT || SHIELD_MEINE_TASTATUR_RIGHT
+
+config ZMK_SPLIT
+    default y
 
 endif
