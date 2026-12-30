@@ -1,0 +1,6 @@
+# Eigener Befehl "beide Seiten schlafen" (nur wenn der Schlafmodus an ist)
+if(CONFIG_ZMK_SLEEP)
+  zephyr_library()
+  zephyr_library_include_directories(${CMAKE_SOURCE_DIR}/include)
+  zephyr_library_sources(src/behavior_sleep_now.c)
+endif()

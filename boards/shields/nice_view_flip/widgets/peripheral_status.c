@@ -52,7 +52,12 @@ static void draw_top(lv_obj_t *widget, lv_color_t cbuf[], const struct status_st
 
     lv_draw_label_dsc_t name_dsc;
     init_label_dsc(&name_dsc, LVGL_FOREGROUND, &lv_font_montserrat_16, LV_TEXT_ALIGN_CENTER);
-    lv_canvas_draw_text(canvas, 0, 34, CANVAS_SIZE, &name_dsc, "V360");
+    /* Akku in Prozent */
+    char percent[8] = {};
+    snprintf(percent, sizeof(percent), "%d%%", state->battery);
+    lv_canvas_draw_text(canvas, 0, 18, CANVAS_SIZE, &name_dsc, percent);
+
+    lv_canvas_draw_text(canvas, 0, 44, CANVAS_SIZE, &name_dsc, "V360");
 
     // Rotate canvas
     rotate_canvas(canvas, cbuf);

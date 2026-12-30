@@ -1,0 +1,5 @@
+description: Beide Haelften schlafen legen
+
+compatible: "zmk,behavior-sleep-now"
+
+include: zero_param.yaml

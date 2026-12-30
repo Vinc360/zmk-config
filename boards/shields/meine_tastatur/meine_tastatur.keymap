@@ -11,8 +11,9 @@
  *   Y = Normal, X = Layer 1, C = Layer 2, V = Layer 3, B = Media
  *   Extra + Shift = Caps Lock
  *
- * Jede Ebene hat 60 Eintraege. Pro Reihe zuerst die linke, darunter (eingerueckt)
- * die rechte Haelfte. Zuletzt 4 + 4 Daumentasten.
+ * Jede Ebene hat 60 Eintraege: eine Zeile pro Reihe, links die linke Haelfte,
+ * mit Abstand daneben die rechte.
+ * Extra + S = beide Seiten schlafen.
  * Deutsches Layout: &kp Z schreibt Y.
  */
 #include <behaviors.dtsi>
@@ -29,6 +30,14 @@
 #define EXTRA  6   /* muss die letzte Ebene bleiben */
 
 / {
+    behaviors {
+        /* eigener Befehl: beide Seiten schlafen (Name hoechstens 8 Zeichen) */
+        sleep_now: slpnow {
+            compatible = "zmk,behavior-sleep-now";
+            #binding-cells = <0>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
@@ -36,16 +45,12 @@
         normal_layer {
             display-name = "Normal";
             bindings = <
-                &kp ESC   &kp N1 &kp N2 &kp N3 &kp N4 &kp N5
-                    &kp N6 &kp N7 &kp N8    &kp N9  &kp N0   &kp MINUS        &kp BSPC
-                &kp TAB   &kp Q  &kp W  &kp E  &kp R  &kp T
-                    &kp Y  &kp U  &kp I     &kp O   &kp P    &kp LBKT         &kp RET
-                &kp LCTRL &kp A  &kp S  &kp D  &kp F  &kp G
-                    &kp H  &kp J  &kp K     &kp L   &kp SEMI &kp SQT          &kp RCTRL
-                &kp LSHFT &kp Z  &kp X  &kp C  &kp V  &kp B
-                    &kp N  &kp M  &kp COMMA &kp DOT &kp FSLH &kp NON_US_HASH  &kp RSHFT
-                &kp LGUI &kp LALT &mo EXTRA &kp SPACE
-                    &kp SPACE &mo EXTRA &kp RALT &mo FN
+/* LINKS                                                                                         */        /* RECHTS */
+&kp ESC         &kp N1          &kp N2          &kp N3          &kp N4          &kp N5                  &kp N6          &kp N7          &kp N8          &kp N9          &kp N0          &kp MINUS       &kp BSPC
+&kp TAB         &kp Q           &kp W           &kp E           &kp R           &kp T                   &kp Y           &kp U           &kp I           &kp O           &kp P           &kp LBKT        &kp RET
+&kp LCTRL       &kp A           &kp S           &kp D           &kp F           &kp G                   &kp H           &kp J           &kp K           &kp L           &kp SEMI        &kp SQT         &kp RCTRL
+&kp LSHFT       &kp Z           &kp X           &kp C           &kp V           &kp B                   &kp N           &kp M           &kp COMMA       &kp DOT         &kp FSLH        &kp NON_US_HASH &kp RSHFT
+/* Daumen */                    &kp LGUI        &kp LALT        &mo EXTRA       &kp SPACE               &kp SPACE       &mo EXTRA       &kp RALT        &mo FN
             >;
         };
 
@@ -53,16 +58,12 @@
         layer_1 {
             display-name = "Layer 1";
             bindings = <
-                &trans &trans &trans &trans &trans &trans
-                    &trans &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans
-                    &trans &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans
-                    &trans &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans
-                    &trans &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans
-                    &trans &trans &trans &trans
+/* LINKS                                                                                         */        /* RECHTS */
+&trans          &trans          &trans          &trans          &trans          &trans                  &trans          &trans          &trans          &trans          &trans          &trans          &trans
+&trans          &trans          &trans          &trans          &trans          &trans                  &trans          &trans          &trans          &trans          &trans          &trans          &trans
+&trans          &trans          &trans          &trans          &trans          &trans                  &trans          &trans          &trans          &trans          &trans          &trans          &trans
+&trans          &trans          &trans          &trans          &trans          &trans                  &trans          &trans          &trans          &trans          &trans          &trans          &trans
+/* Daumen */                    &trans          &trans          &trans          &trans                  &trans          &trans          &trans          &trans
             >;
         };
 
@@ -70,16 +71,12 @@
         layer_2 {
             display-name = "Layer 2";
             bindings = <
-                &trans &trans &trans &trans &trans &trans
-                    &trans &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans
-                    &trans &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans
-                    &trans &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans
-                    &trans &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans
-                    &trans &trans &trans &trans
+/* LINKS                                                                                         */        /* RECHTS */
+&trans          &trans          &trans          &trans          &trans          &trans                  &trans          &trans          &trans          &trans          &trans          &trans          &trans
+&trans          &trans          &trans          &trans          &trans          &trans                  &trans          &trans          &trans          &trans          &trans          &trans          &trans
+&trans          &trans          &trans          &trans          &trans          &trans                  &trans          &trans          &trans          &trans          &trans          &trans          &trans
+&trans          &trans          &trans          &trans          &trans          &trans                  &trans          &trans          &trans          &trans          &trans          &trans          &trans
+/* Daumen */                    &trans          &trans          &trans          &trans                  &trans          &trans          &trans          &trans
             >;
         };
 
@@ -87,16 +84,12 @@
         layer_3 {
             display-name = "Layer 3";
             bindings = <
-                &trans &trans &trans &trans &trans &trans
-                    &trans &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans
-                    &trans &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans
-                    &trans &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans
-                    &trans &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans
-                    &trans &trans &trans &trans
+/* LINKS                                                                                         */        /* RECHTS */
+&trans          &trans          &trans          &trans          &trans          &trans                  &trans          &trans          &trans          &trans          &trans          &trans          &trans
+&trans          &trans          &trans          &trans          &trans          &trans                  &trans          &trans          &trans          &trans          &trans          &trans          &trans
+&trans          &trans          &trans          &trans          &trans          &trans                  &trans          &trans          &trans          &trans          &trans          &trans          &trans
+&trans          &trans          &trans          &trans          &trans          &trans                  &trans          &trans          &trans          &trans          &trans          &trans          &trans
+/* Daumen */                    &trans          &trans          &trans          &trans                  &trans          &trans          &trans          &trans
             >;
         };
 
@@ -104,16 +97,12 @@
         media_layer {
             display-name = "Media";
             bindings = <
-                &trans &trans &trans &trans &trans &trans
-                    &trans &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans
-                    &trans &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans
-                    &trans &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans
-                    &trans &trans &trans &trans &trans &trans &trans
-                &kp C_VOL_DN &kp C_VOL_UP &trans &kp C_PP
-                    &trans &trans &trans &trans
+/* LINKS                                                                                         */        /* RECHTS */
+&trans          &trans          &trans          &trans          &trans          &trans                  &trans          &trans          &trans          &trans          &trans          &trans          &trans
+&trans          &trans          &trans          &trans          &trans          &trans                  &trans          &trans          &trans          &trans          &trans          &trans          &trans
+&trans          &trans          &trans          &trans          &trans          &trans                  &trans          &trans          &trans          &trans          &trans          &trans          &trans
+&trans          &trans          &trans          &trans          &trans          &trans                  &trans          &trans          &trans          &trans          &trans          &trans          &trans
+/* Daumen */                    &kp C_VOL_DN    &kp C_VOL_UP    &trans          &kp C_PP                &trans          &trans          &trans          &trans
             >;
         };
 
@@ -121,16 +110,12 @@
         fn_layer {
             display-name = "Fn";
             bindings = <
-                &trans &trans &trans &trans &trans &trans
-                    &trans &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans
-                    &trans &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans
-                    &trans &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans
-                    &trans &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans
-                    &trans &trans &trans &trans
+/* LINKS                                                                                         */        /* RECHTS */
+&trans          &trans          &trans          &trans          &trans          &trans                  &trans          &trans          &trans          &trans          &trans          &trans          &trans
+&trans          &trans          &trans          &trans          &trans          &trans                  &trans          &trans          &trans          &trans          &trans          &trans          &trans
+&trans          &trans          &trans          &trans          &trans          &trans                  &trans          &trans          &trans          &trans          &trans          &trans          &trans
+&trans          &trans          &trans          &trans          &trans          &trans                  &trans          &trans          &trans          &trans          &trans          &trans          &trans
+/* Daumen */                    &trans          &trans          &trans          &trans                  &trans          &trans          &trans          &trans
             >;
         };
 
@@ -138,16 +123,12 @@
         extra_layer {
             display-name = "Extra";
             bindings = <
-                &bt BT_CLR &kp F1 &kp F2 &kp F3 &kp F4 &kp F5
-                    &kp F6 &kp F7 &kp F8 &kp F9 &kp F10 &kp F11 &kp DEL
-                &bootloader &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &trans &trans
-                    &trans &trans &trans &trans &trans &kp F12 &bootloader
-                &trans &trans &trans &trans &trans &trans
-                    &kp LEFT &kp DOWN &kp UP &kp RIGHT &trans &trans &trans
-                &kp CAPS &to NORMAL &to LAYER1 &to LAYER2 &to LAYER3 &to MEDIA
-                    &trans &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans
-                    &trans &trans &trans &trans
+/* LINKS                                                                                         */        /* RECHTS */
+&bt BT_CLR      &kp F1          &kp F2          &kp F3          &kp F4          &kp F5                  &kp F6          &kp F7          &kp F8          &kp F9          &kp F10         &kp F11         &kp DEL
+&bootloader     &bt BT_SEL 0    &bt BT_SEL 1    &bt BT_SEL 2    &trans          &trans                  &trans          &trans          &trans          &trans          &trans          &kp F12         &bootloader
+&trans          &trans          &sleep_now      &trans          &trans          &trans                  &kp LEFT        &kp DOWN        &kp UP          &kp RIGHT       &trans          &trans          &trans
+&kp CAPS        &to NORMAL      &to LAYER1      &to LAYER2      &to LAYER3      &to MEDIA               &trans          &trans          &trans          &trans          &trans          &trans          &trans
+/* Daumen */                    &trans          &trans          &trans          &trans                  &trans          &trans          &trans          &trans
             >;
         };
     };
