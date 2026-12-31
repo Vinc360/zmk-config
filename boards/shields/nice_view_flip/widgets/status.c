@@ -88,7 +88,12 @@ static void draw_top(lv_obj_t *widget, lv_color_t cbuf[], const struct status_st
     }
 
     char text[8] = {};
-    snprintf(text, sizeof(text), "%d%%", state->battery);
+    /* am Kabel kann der Akku nicht gemessen werden */
+    if (state->charging) {
+        snprintf(text, sizeof(text), "USB");
+    } else {
+        snprintf(text, sizeof(text), "%d%%", state->battery);
+    }
     lv_canvas_draw_text(canvas, 31, 2, 37, &percent, text);
 
     /* Schriftzug */

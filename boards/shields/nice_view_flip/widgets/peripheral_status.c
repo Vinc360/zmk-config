@@ -54,7 +54,11 @@ static void draw_top(lv_obj_t *widget, lv_color_t cbuf[], const struct status_st
     init_label_dsc(&name_dsc, LVGL_FOREGROUND, &lv_font_montserrat_16, LV_TEXT_ALIGN_CENTER);
     /* Akku in Prozent */
     char percent[8] = {};
-    snprintf(percent, sizeof(percent), "%d%%", state->battery);
+    if (state->charging) { /* am Kabel kein Messwert */
+        snprintf(percent, sizeof(percent), "USB");
+    } else {
+        snprintf(percent, sizeof(percent), "%d%%", state->battery);
+    }
     lv_canvas_draw_text(canvas, 0, 18, CANVAS_SIZE, &name_dsc, percent);
 
     lv_canvas_draw_text(canvas, 0, 44, CANVAS_SIZE, &name_dsc, "V360");
