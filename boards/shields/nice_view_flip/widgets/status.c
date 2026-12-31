@@ -186,7 +186,11 @@ static void set_battery_status(struct zmk_widget_status *widget,
     widget->state.charging = state.usb_present;
 #endif /* IS_ENABLED(CONFIG_USB_DEVICE_STACK) */
 
-    widget->state.battery = state.level;
+    #if IS_ENABLED(CONFIG_USB_DEVICE_STACK)
+    widget->state.battery = smooth_battery(state.level, state.usb_present);
+#else
+    widget->state.battery = smooth_battery(state.level, false);
+#endif
 
     draw_top(widget->obj, widget->cbuf, &widget->state);
 }

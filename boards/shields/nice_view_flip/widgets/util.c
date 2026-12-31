@@ -68,3 +68,20 @@ void init_arc_dsc(lv_draw_arc_dsc_t *arc_dsc, lv_color_t color, uint8_t width) {
     arc_dsc->color = color;
     arc_dsc->width = width;
 }
+
+/* Ruhige Akkuanzeige: ohne Ladekabel nur sinken, beim Laden nur steigen.
+ * Spruenge ab 10 Prozent oder ein Wechsel beim Kabel werden sofort uebernommen. */
+uint8_t smooth_battery(uint8_t raw, bool charging) {
+    static uint8_t shown;
+    static bool was_charging;
+    static bool first = true;
+
+    int diff = (int)raw - (int)shown;
+    if (first || charging != was_charging || diff >= 10 || diff <= -10 ||
+        (charging && diff > 0) || (!charging && diff < 0)) {
+        shown = raw;
+    }
+    first = false;
+    was_charging = charging;
+    return shown;
+}
